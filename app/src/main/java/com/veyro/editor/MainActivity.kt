@@ -4,38 +4,95 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+
+// VEYRO برانڈ کے رنگ
+private val VeyroBackground = Color(0xFF0B0B12)
+private val VeyroViolet = Color(0xFF7C3AED)
+private val VeyroSoftWhite = Color(0xFFF8FAFC)
+private val VeyroMutedText = Color(0xFF94A3B8)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            VeyroScreen()
+            HomeScreen()
         }
     }
 }
 
 @Composable
-fun VeyroScreen() {
-    Box(
+fun HomeScreen() {
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF0B0B12)),
-        contentAlignment = Alignment.Center
+            .background(VeyroBackground)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .padding(horizontal = 20.dp, vertical = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        // ہیڈر
         Text(
             text = "VEYRO",
-            color = Color(0xFF7C3AED),
-            fontSize = 48.sp,
+            color = VeyroViolet,
+            fontSize = 32.sp,
             fontWeight = FontWeight.Bold
+        )
+        Text(
+            text = "Video Editor",
+            color = VeyroMutedText,
+            fontSize = 14.sp
+        )
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // نیا پروجیکٹ بٹن
+        Button(
+            onClick = { },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(64.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = VeyroViolet)
+        ) {
+            Text(
+                text = "New Project",
+                color = VeyroSoftWhite,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+
+        Spacer(modifier = Modifier.height(32.dp))
+
+        // حالیہ پروجیکٹس
+        Text(
+            text = "Recent Projects",
+            color = VeyroSoftWhite,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.SemiBold
+        )
+        Text(
+            text = "No projects yet",
+            color = VeyroMutedText,
+            fontSize = 14.sp
         )
     }
 }
