@@ -21,17 +21,17 @@ jobs:
         with:
           gradle-version: 8.7
 
-      - run: gradle :app:assembleDebug --no-daemon
+      - run: gradle :app:assembleRelease --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:
-          name: VEYRO-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: VEYRO-release-apk
+          path: app/build/outputs/apk/release/app-release.apk
 
       - name: Publish to Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v0.1.0
           name: VEYRO v0.1.0
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: app/build/outputs/apk/release/app-release.apk
           make_latest: true
