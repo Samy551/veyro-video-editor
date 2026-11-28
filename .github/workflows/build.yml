@@ -12,6 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unzip project
+        run: |
+          unzip -o VEYRO-project.zip -d unpacked
+          cp -r unpacked/VEYRO-project/. .
+          rm -rf unpacked
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
