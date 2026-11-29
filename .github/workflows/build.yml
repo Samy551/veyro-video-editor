@@ -11,11 +11,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Unzip project
+      - name: Unzip latest project zip
         run: |
-          unzip -o VEYRO-project.zip -d unpacked
-          cp -r unpacked/VEYRO-project/. .
+          set -e
+          best=""; best_t=0
+          while IFS= read -r f; do
+            t=$(git log -1 --format=%ct -- "$f")
+            if [ "${t:-0}" -ge "$best_t" ]; then best="$f"; best_t="${t:-0}"; fi
+          done < <(git ls-files '*.zip')
+          if [ -z "$best" ]; then echo "No zip file found in repo"; exit 1; fi
+          echo "Using zip: $best"
+          rm -rf unpacked && mkdir unpacked
+          unzip -o -q "$best" -d unpacked
+          top=$(find unpacked -mindepth 1 -maxdepth 1 -type d | head -1)
+          [ -f "$top/app/build.gradle.kts" ] || top=unpacked
+          cp -r "$top"/. .
           rm -rf unpacked
 
       - uses: actions/setup-java@v4
